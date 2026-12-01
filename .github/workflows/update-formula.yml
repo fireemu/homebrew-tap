@@ -1,0 +1,65 @@
+name: update-formula
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Specific Fireemu release version (without leading v); empty uses latest stable release"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+      - name: Resolve latest Fireemu release and update Formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            tag="$(gh release view --repo fireemu/fireemu --json tagName --jq .tagName)"
+            version="${tag#v}"
+          fi
+          tag="v${version}"
+
+          current="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/fireemu.rb | head -n 1 || true)"
+          if [ "$current" = "$version" ]; then
+            echo "Formula/fireemu.rb is already at ${version}"
+            exit 0
+          fi
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          gh release download "$tag" --repo fireemu/fireemu --pattern SHA256SUMS --output "$tmp/SHA256SUMS"
+          curl -fsSL "https://raw.githubusercontent.com/fireemu/fireemu/${tag}/scripts/generate-homebrew-formula.mjs" -o "$tmp/generate-homebrew-formula.mjs"
+          node "$tmp/generate-homebrew-formula.mjs" \
+            --version "$version" \
+            --checksums "$tmp/SHA256SUMS" \
+            --out Formula/fireemu.rb
+          ruby -c Formula/fireemu.rb
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/fireemu.rb
+          git commit -m "chore: update fireemu to ${version}"
+          git push origin HEAD:main
