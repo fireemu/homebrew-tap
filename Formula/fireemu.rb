@@ -1,28 +1,28 @@
 class Fireemu < Formula
   desc "Single-binary local Firebase emulator targeting production Firebase behavior"
   homepage "https://fireemu.github.io/fireemu/"
-  version "0.79.3"
+  version "0.79.4"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/fireemu/fireemu/releases/download/v0.79.3/fireemu-0.79.3-darwin-arm64.tar.gz"
-      sha256 "04ad2b69649a855235abe244f0eb90436646b64505273b31f24f4be1791ad6e2"
+      url "https://github.com/fireemu/fireemu/releases/download/v0.79.4/fireemu-0.79.4-darwin-arm64.tar.gz"
+      sha256 "8fb8a0fcbb21f3d5ceb7cacdd5b48e1b57ad9b5045c546ab14adab695f288a1a"
     end
     on_intel do
-      url "https://github.com/fireemu/fireemu/releases/download/v0.79.3/fireemu-0.79.3-darwin-x64.tar.gz"
-      sha256 "59805726f4d5a4b406dbd66d2dded06b3d86ccbce8cb2061c2afa3359ff76f7b"
+      url "https://github.com/fireemu/fireemu/releases/download/v0.79.4/fireemu-0.79.4-darwin-x64.tar.gz"
+      sha256 "dae86934e300a254b2613ced16c4220c5b8432d21791cbc51d897658c6a64aa9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fireemu/fireemu/releases/download/v0.79.3/fireemu-0.79.3-linux-arm64.tar.gz"
-      sha256 "f4923cd28b96ba0e4692ca85b368b9299c46a3848639ecbe881ae64e7243d85a"
+      url "https://github.com/fireemu/fireemu/releases/download/v0.79.4/fireemu-0.79.4-linux-arm64.tar.gz"
+      sha256 "9016a112b920a5bbc8cca8174751ed3424e43589b7bb25178ef200947f4fcdcb"
     end
     on_intel do
-      url "https://github.com/fireemu/fireemu/releases/download/v0.79.3/fireemu-0.79.3-linux-x64.tar.gz"
-      sha256 "8a5d5cd3494a70e0ab7f712166b3068ca4ede806a62b4aa4cb6fce596c15d665"
+      url "https://github.com/fireemu/fireemu/releases/download/v0.79.4/fireemu-0.79.4-linux-x64.tar.gz"
+      sha256 "a0e0f97f178c99a902ee5d69ad96104d156601b397b9306b5ee03ff178ed24a4"
     end
   end
 
